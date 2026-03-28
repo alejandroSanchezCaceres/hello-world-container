@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contenedores</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2d3748;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .dot.active {
+      background: #63b3ed;
+      transform: scale(1.3);
+    }
+
+    .slide-wrapper {
+      width: 860px;
+      max-width: 96vw;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+      border-radius: 16px;
+      border: 1px solid #4a5568;
+      padding: 40px 48px;
+      min-height: 420px;
+      animation: fadeIn .4s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-num {
+      font-size: 11px;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #63b3ed;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #63b3ed;
+      margin-bottom: 18px;
+    }
+
+    .tagline {
+      color: #a0aec0;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: #1a202c;
+      border-radius: 10px;
+      padding: 18px;
+      border-left: 3px solid #63b3ed;
+    }
+
+    .card.orange {
+      border-left-color: #ed8936;
+    }
+
+    .card.green {
+      border-left-color: #68d391;
+    }
+
+    .card.purple {
+      border-left-color: #b794f4;
+    }
+
+    .card h3 {
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a0aec0;
+      margin-bottom: 8px;
+    }
+
+    .card p,
+    .card li {
+      font-size: .88rem;
+      color: #cbd5e0;
+      line-height: 1.7;
+    }
+
+    .card ul {
+      padding-left: 14px;
+    }
+
+    /* Slide 1 hero */
+    .hero-icons {
+      display: flex;
+      gap: 32px;
+      margin: 24px 0;
+      align-items: flex-end;
+    }
+
+    .icon-box {
+      text-align: center;
+    }
+
+    .box-visual {
+      background: #2d3748;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: .8rem;
+      color: #a0aec0;
+      border: 1px solid #4a5568;
+    }
+
+    .box-label {
+      font-size: .75rem;
+      color: #718096;
+      margin-top: 6px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .layer {
+      padding: 5px 16px;
+      border-radius: 4px;
+      font-size: .75rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .l-app {
+      background: #2b6cb0;
+      color: #bee3f8;
+    }
+
+    .l-rt {
+      background: #276749;
+      color: #c6f6d5;
+    }
+
+    .l-os {
+      background: #553c9a;
+      color: #e9d8fd;
+    }
+
+    .l-hw {
+      background: #744210;
+      color: #fefcbf;
+    }
+
+    .l-vm {
+      background: #9b2c2c;
+      color: #fed7d7;
+    }
+
+    .l-hyp {
+      background: #2c5282;
+      color: #bee3f8;
+    }
+
+    .arrow-down {
+      font-size: 1.4rem;
+      color: #4a5568;
+      margin: 0 8px;
+      align-self: center;
+    }
+
+    /* Slide 3 dockerfile */
+    .code-block {
+      background: #171923;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: 'Courier New', monospace;
+      font-size: .8rem;
+      line-height: 1.8;
+      border: 1px solid #2d3748;
+      margin-top: 12px;
+    }
+
+    .kw {
+      color: #63b3ed;
+      font-weight: bold;
+    }
+
+    .cm {
+      color: #718096;
+    }
+
+    .str {
+      color: #68d391;
+    }
+
+    /* Slide 4 networking */
+    .net-diagram {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .net-card {
+      background: #1a202c;
+      border-radius: 8px;
+      padding: 14px;
+      border: 1px solid #4a5568;
+      text-align: center;
+    }
+
+    .net-card .icon {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    .net-card h4 {
+      font-size: .82rem;
+      color: #63b3ed;
+      margin-bottom: 4px;
+    }
+
+    .net-card p {
+      font-size: .75rem;
+      color: #a0aec0;
+    }
+
+    /* Slide 5 */
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+
+    .t-blue {
+      background: #2b6cb020;
+      color: #63b3ed;
+      border: 1px solid #2b6cb0;
+    }
+
+    .t-green {
+      background: #27674920;
+      color: #68d391;
+      border: 1px solid #276749;
+    }
+
+    .t-orange {
+      background: #9c400020;
+      color: #ed8936;
+      border: 1px solid #9c4000;
+    }
+
+    .t-purple {
+      background: #44337a20;
+      color: #b794f4;
+      border: 1px solid #44337a;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 9px 24px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+
+    .btn-prev {
+      background: #2d3748;
+      color: #a0aec0;
+    }
+
+    .btn-prev:hover {
+      background: #4a5568;
+    }
+
+    .btn-next {
+      background: #2b6cb0;
+      color: #fff;
+    }
+
+    .btn-next:hover {
+      background: #3182ce;
+    }
+
+    button:disabled {
+      opacity: .3;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="nav" id="nav"></div>
+
+  <div class="slide-wrapper">
+
+    <!-- SLIDE 1 -->
+    <div class="slide active">
+      <div class="slide-num">01 / 05</div>
+      <h1>¿Qué es un Contenedor?</h1>
+      <p class="tagline">Unidad ligera y portable que empaqueta código, dependencias y configuración en un único
+        artefacto ejecutable.</p>
+      <div class="hero-icons">
+        <div class="icon-box">
+          <div class="box-visual stack">
+            <div class="layer l-app">App A</div>
+            <div class="layer l-app">App B</div>
+            <div class="layer l-rt">Container Runtime</div>
+            <div class="layer l-os">Host OS Kernel</div>
+            <div class="layer l-hw">Hardware</div>
+          </div>
+          <div class="box-label">🐳 Contenedor</div>
+        </div>
+        <div class="arrow-down">VS</div>
+        <div class="icon-box">
+          <div class="box-visual stack">
+            <div class="layer l-app">App A</div>
+            <div class="layer l-os">Guest OS</div>
+            <div class="layer l-vm">VM</div>
+            <div class="layer l-app">App B</div>
+            <div class="layer l-os">Guest OS</div>
+            <div class="layer l-vm">VM</div>
+            <div class="layer l-hyp">Hypervisor</div>
+            <div class="layer l-hw">Hardware</div>
+          </div>
+          <div class="box-label">💻 Máquina Virtual</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card green">
+          <h3>Contenedor</h3>
+          <ul>
+            <li>Comparte el kernel del host</li>
+            <li>Arranque en milisegundos</li>
+            <li>Tamaño: MB</li>
+            <li>Aislamiento vía namespaces + cgroups</li>
+          </ul>
+        </div>
+        <div class="card orange">
+          <h3>Máquina Virtual</h3>
+          <ul>
+            <li>SO completo por instancia</li>
+            <li>Arranque en minutos</li>
+            <li>Tamaño: GB</li>
+            <li>Aislamiento por hipervisor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+      <div class="slide-num">02 / 05</div>
+      <h2>Conceptos Clave</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>🖼️ Imagen</h3>
+          <p>Plantilla inmutable de capas (layers) en sistema de archivos. Se construye con un
+            <strong>Dockerfile</strong>. Es el "molde" del contenedor.
+          </p>
+        </div>
+        <div class="card green">
+          <h3>📦 Contenedor</h3>
+          <p>Instancia en ejecución de una imagen. Tiene su propio sistema de archivos, red y proceso, pero comparte el
+            kernel del host.</p>
+        </div>
+        <div class="card orange">
+          <h3>🗂️ Registry</h3>
+          <p>Almacén de imágenes. El más conocido es <strong>Docker Hub</strong>. También existen: ECR (AWS), GCR (GCP),
+            ACR (Azure), Harbor (privado).</p>
+        </div>
+        <div class="card purple">
+          <h3>⚙️ Runtime</h3>
+          <p>Motor que ejecuta contenedores. Ejemplos: <strong>containerd</strong>, <strong>runc</strong>,
+            <strong>CRI-O</strong>. Docker usa containerd internamente.
+          </p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px; border-left-color:#f6ad55;">
+        <h3>🔑 Tecnologías del kernel Linux</h3>
+        <p><strong>Namespaces</strong> → aíslan PID, red, filesystem, usuarios. &nbsp;|&nbsp; <strong>cgroups</strong> →
+          limitan CPU, memoria y I/O. &nbsp;|&nbsp; <strong>UnionFS</strong> → capas de solo lectura + capa de
+          escritura.</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+      <div class="slide-num">03 / 05</div>
+      <h2>Cómo se crea un Contenedor</h2>
+      <div class="grid2">
+        <div>
+          <div class="card" style="margin-bottom:12px;">
+            <h3>Flujo</h3>
+            <p>1️⃣ <strong>Dockerfile</strong> → define la imagen<br>
+              2️⃣ <code>docker build</code> → crea la imagen local<br>
+              3️⃣ <code>docker push</code> → sube al registry<br>
+              4️⃣ <code>docker run</code> → instancia el contenedor</p>
+          </div>
+          <div class="card green">
+            <h3>Capas (layers)</h3>
+            <p>Cada instrucción en el Dockerfile genera una capa inmutable. Las capas se reutilizan en caché,
+              optimizando builds y reduciendo tamaño final.</p>
+          </div>
+        </div>
+        <div>
+          <div class="code-block">
+            <span class="cm"># 1. Imagen base</span>
+            <span class="kw">FROM</span> node:<span class="str">20-alpine</span>
+
+            <span class="cm"># 2. Directorio de trabajo</span>
+            <span class="kw">WORKDIR</span> /app
+
+            <span class="cm"># 3. Copiar dependencias</span>
+            <span class="kw">COPY</span> package*.json ./
+            <span class="kw">RUN</span> npm ci --only=production
+
+            <span class="cm"># 4. Copiar código</span>
+            <span class="kw">COPY</span> . .
+
+            <span class="cm"># 5. Variables de entorno</span>
+            <span class="kw">ENV</span> NODE_ENV=<span class="str">production</span>
+
+            <span class="cm"># 6. Puerto expuesto</span>
+            <span class="kw">EXPOSE</span> 3000
+
+            <span class="cm"># 7. Comando de inicio</span>
+            <span class="kw">CMD</span> [<span class="str">"node"</span>, <span class="str">"server.js"</span>]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide">
+      <div class="slide-num">04 / 05</div>
+      <h2>Volúmenes, Red e IPs</h2>
+      <div class="grid2">
+        <div>
+          <div class="card" style="margin-bottom:12px;">
+            <h3>💾 Volúmenes</h3>
+            <ul>
+              <li><strong>Volume</strong>: gestionado por Docker (<code>/var/lib/docker/volumes</code>). Recomendado
+                para datos persistentes.</li>
+              <li><strong>Bind mount</strong>: mapea un directorio del host directamente. Ideal en desarrollo.</li>
+              <li><strong>tmpfs</strong>: en memoria RAM, efímero. Para datos sensibles temporales.</li>
+            </ul>
+          </div>
+          <div class="code-block" style="font-size:.75rem;">
+            <span class="cm"># Volume gestionado</span>
+            docker run -v <span class="str">mydata:/app/data</span> img
+
+            <span class="cm"># Bind mount</span>
+            docker run -v <span class="str">$(pwd):/app</span> img
+
+            <span class="cm"># Solo lectura</span>
+            docker run -v <span class="str">data:/app:ro</span> img
+          </div>
+        </div>
+        <div>
+          <div class="card green" style="margin-bottom:12px;">
+            <h3>🌐 Redes</h3>
+            <ul>
+              <li><strong>bridge</strong> (default): red privada virtual. Contenedores se comunican por nombre en la
+                misma red.</li>
+              <li><strong>host</strong>: comparte la red del host, sin NAT. Mayor rendimiento.</li>
+              <li><strong>overlay</strong>: para clústeres multi-nodo (Swarm/K8s).</li>
+              <li><strong>none</strong>: sin red.</li>
+            </ul>
+          </div>
+          <div class="net-diagram" style="grid-template-columns:1fr 1fr;">
+            <div class="net-card">
+              <div class="icon">🔌</div>
+              <h4>IP interna</h4>
+              <p>Asignada por el runtime dentro de la red virtual (ej. 172.17.0.x)</p>
+            </div>
+            <div class="net-card">
+              <div class="icon">🚪</div>
+              <h4>Port mapping</h4>
+              <p><code>-p 8080:3000</code><br>host:container</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide">
+      <div class="slide-num">05 / 05</div>
+      <h2>Ecosistema y Dónde Ejecutar</h2>
+      <div class="grid2">
+        <div>
+          <div class="card" style="margin-bottom:12px;">
+            <h3>🛠️ Herramientas clave</h3>
+            <div class="tools">
+              <span class="tag t-blue">Docker</span>
+              <span class="tag t-blue">Podman</span>
+              <span class="tag t-green">Kubernetes</span>
+              <span class="tag t-green">Docker Compose</span>
+              <span class="tag t-orange">Helm</span>
+              <span class="tag t-orange">Istio</span>
+              <span class="tag t-purple">Harbor</span>
+              <span class="tag t-purple">containerd</span>
+            </div>
+          </div>
+          <div class="card orange">
+            <h3>📍 Dónde ejecutar</h3>
+            <ul>
+              <li><strong>Local</strong>: Docker Desktop / Podman Desktop</li>
+              <li><strong>Cloud managed K8s</strong>: EKS, GKE, AKS</li>
+              <li><strong>Serverless containers</strong>: AWS Fargate, Cloud Run, ACI</li>
+              <li><strong>On-premise</strong>: K8s bare-metal, OpenShift</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="card green" style="margin-bottom:12px;">
+            <h3>✅ Buenas prácticas</h3>
+            <ul>
+              <li>Imágenes base mínimas (<code>alpine</code>, <code>distroless</code>)</li>
+              <li>Un proceso por contenedor</li>
+              <li>Sin secretos en el Dockerfile</li>
+              <li>Escaneo de vulnerabilidades (Trivy, Snyk)</li>
+              <li>Usuario no-root dentro del contenedor</li>
+              <li>Multi-stage builds para reducir tamaño</li>
+            </ul>
+          </div>
+          <div class="card purple">
+            <h3>🔄 Orquestación</h3>
+            <p>Kubernetes gestiona múltiples contenedores: <strong>scheduling</strong>, <strong>auto-scaling</strong>,
+              <strong>self-healing</strong>, <strong>rolling updates</strong> y <strong>service discovery</strong> entre
+              Pods.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <button class="btn-prev" id="prev" onclick="changeSlide(-1)" disabled>← Anterior</button>
+    <button class="btn-next" id="next" onclick="changeSlide(1)">Siguiente →</button>
+  </div>
+
+  <script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const nav = document.getElementById('nav');
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goTo(i);
+      nav.appendChild(d);
+    });
+
+    function goTo(n) {
+      slides[cur].classList.remove('active');
+      nav.children[cur].classList.remove('active');
+      cur = n;
+      slides[cur].classList.add('active');
+      nav.children[cur].classList.add('active');
+      document.getElementById('prev').disabled = cur === 0;
+      document.getElementById('next').disabled = cur === slides.length - 1;
+    }
+
+    function changeSlide(d) { goTo(cur + d); }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && cur < slides.length - 1) changeSlide(1);
+      if (e.key === 'ArrowLeft' && cur > 0) changeSlide(-1);
+    });
+  </script>
+</body>
+
+</html>

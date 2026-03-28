@@ -1,0 +1,15 @@
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/bin/Debug/net8.0/data/clientes.csv
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/bin/Debug/net8.0/HelloWorldContainer
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/bin/Debug/net8.0/HelloWorldContainer.deps.json
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/bin/Debug/net8.0/HelloWorldContainer.runtimeconfig.json
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/bin/Debug/net8.0/HelloWorldContainer.dll
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/bin/Debug/net8.0/HelloWorldContainer.pdb
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/obj/Debug/net8.0/HelloWorldContainer.GeneratedMSBuildEditorConfig.editorconfig
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/obj/Debug/net8.0/HelloWorldContainer.AssemblyInfoInputs.cache
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/obj/Debug/net8.0/HelloWorldContainer.AssemblyInfo.cs
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/obj/Debug/net8.0/HelloWorldContainer.csproj.CoreCompileInputs.cache
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/obj/Debug/net8.0/HelloWorldContainer.dll
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/obj/Debug/net8.0/refint/HelloWorldContainer.dll
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/obj/Debug/net8.0/HelloWorldContainer.pdb
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/obj/Debug/net8.0/HelloWorldContainer.genruntimeconfig.cache
+/home/gen-ai-alex/general-demos/hello-world-container/dotnet/obj/Debug/net8.0/ref/HelloWorldContainer.dll
